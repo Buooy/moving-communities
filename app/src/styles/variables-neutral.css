@@ -1,0 +1,13 @@
+/* Neutral Theme — Landing page: warm accent on neutral base */
+
+.theme-neutral {
+  --color-primary: #0f172a;
+  --color-primary-dark: #020617;
+  --color-primary-light: #e2e8f0;
+  --color-primary-lighter: #f8fafc;
+  --color-accent: #f97316;
+  --color-accent-light: #fff7ed;
+  --color-gradient: linear-gradient(135deg, #0f172a, #1e293b);
+  --color-gradient-subtle: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  --focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-accent);
+}

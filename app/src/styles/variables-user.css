@@ -1,0 +1,13 @@
+/* User Theme — Cyan/Teal: warm, community, care */
+
+.theme-user {
+  --color-primary: #0891b2;
+  --color-primary-dark: #0e7490;
+  --color-primary-light: #cffafe;
+  --color-primary-lighter: #ecfeff;
+  --color-accent: #14b8a6;
+  --color-accent-light: #ccfbf1;
+  --color-gradient: linear-gradient(135deg, #06b6d4, #14b8a6);
+  --color-gradient-subtle: linear-gradient(135deg, #ecfeff, #f0fdfa);
+  --focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-primary);
+}

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moving Communities - PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <style>
+    :root {
+      --mc-blue: #2563eb;
+      --mc-green: #16a34a;
+      --mc-yellow: #ca8a04;
+      --mc-gray: #64748b;
+    }
+    .reveal { font-size: 32px; }
+    .reveal h1 { font-size: 2em; color: var(--mc-blue); }
+    .reveal h2 { font-size: 1.4em; color: var(--mc-blue); margin-bottom: 0.6em; }
+    .reveal h3 { font-size: 1.1em; color: var(--mc-gray); }
+    .reveal li { margin-bottom: 0.3em; font-size: 0.85em; }
+    .reveal table { font-size: 0.75em; margin: 0 auto; }
+    .reveal th { background: var(--mc-blue); color: white; padding: 0.4em 0.8em; }
+    .reveal td { padding: 0.4em 0.8em; border-bottom: 1px solid #e2e8f0; }
+    .reveal code { background: #f1f5f9; padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.85em; color: #0f172a; }
+    .reveal pre { font-size: 0.65em; }
+    .reveal pre code { padding: 1em; display: block; }
+    .badge { display: inline-block; padding: 0.15em 0.6em; border-radius: 999px; font-size: 0.7em; font-weight: 600; color: white; }
+    .badge-pending { background: var(--mc-yellow); }
+    .badge-accepted { background: var(--mc-blue); }
+    .badge-completed { background: var(--mc-green); }
+    .flow-arrow { font-size: 1.4em; color: var(--mc-blue); }
+    .two-col { display: flex; gap: 2em; text-align: left; }
+    .two-col > div { flex: 1; }
+    .highlight-box { background: #eff6ff; border-left: 4px solid var(--mc-blue); padding: 0.6em 1em; border-radius: 0 8px 8px 0; text-align: left; margin: 0.5em 0; font-size: 0.85em; }
+    .out-of-scope { color: #94a3b8; text-decoration: line-through; font-size: 0.8em; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title -->
+      <section>
+        <h1>Moving Communities</h1>
+        <h3>Product Requirements Document</h3>
+        <p style="margin-top:1.5em; font-size:0.7em; color:var(--mc-gray);">
+          Proof of Concept &mdash; Marine Parade Community Transport
+        </p>
+      </section>
+
+      <!-- Overview -->
+      <section>
+        <h2>Overview</h2>
+        <p style="font-size:0.85em; text-align:left;">
+          A <strong>GrabHitch-style</strong> ride-matching app for Marine Parade community members
+          who need wheelchair and non-ambulant transportation.
+        </p>
+        <div class="highlight-box">
+          <strong>Goal:</strong> Validate the UX of connecting family members who need
+          mobility-assisted transport with volunteer drivers.
+        </div>
+        <table style="margin-top:1em;">
+          <tr><td><strong>Scope</strong></td><td>Proof of Concept</td></tr>
+          <tr><td><strong>Tech</strong></td><td>React 15 frontend, mocked backend</td></tr>
+          <tr><td><strong>Auth</strong></td><td>None</td></tr>
+          <tr><td><strong>Platform</strong></td><td>Mobile-first responsive web</td></tr>
+        </table>
+      </section>
+
+      <!-- User Roles -->
+      <section>
+        <h2>User Roles</h2>
+        <div class="two-col">
+          <div>
+            <h3>Family Member</h3>
+            <p style="font-size:0.8em;">Requests trips on behalf of mobility-impaired loved ones</p>
+            <p><code>/family</code></p>
+          </div>
+          <div>
+            <h3>Driver</h3>
+            <p style="font-size:0.8em;">Browses and accepts available trip requests</p>
+            <p><code>/driver</code></p>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:1.5em;">
+          No login required. Users self-select their role. Single browser session acts as both roles.
+        </div>
+      </section>
+
+      <!-- Page Structure -->
+      <section>
+        <h2>Page Structure</h2>
+        <table>
+          <thead>
+            <tr><th>Route</th><th>Page</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/</code></td>
+              <td>Landing</td>
+              <td>"I need a ride" / "I can drive"</td>
+            </tr>
+            <tr>
+              <td><code>/family</code></td>
+              <td>Family Home</td>
+              <td>New Request form + My Requests list</td>
+            </tr>
+            <tr>
+              <td><code>/driver</code></td>
+              <td>Driver Home</td>
+              <td>Available Trips + My Trips list</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.7em; color:var(--mc-gray); margin-top:1em;">
+          Hash routing for React 15 compatibility. No nested routes.
+        </p>
+      </section>
+
+      <!-- Family Member Flow -->
+      <section>
+        <h2>Family Member Flow</h2>
+        <div style="text-align:left;">
+          <p style="font-size:0.85em; font-weight:600;">1. Create Trip Request</p>
+          <ul>
+            <li>Select mobility: <code>Ambulant</code> | <code>Walking-Assisted</code> | <code>Wheelchair</code></li>
+            <li>Enter pickup &amp; dropoff locations (free text)</li>
+            <li>Select date &amp; time</li>
+            <li>See estimated cost (auto-calculated)</li>
+            <li>Submit &rarr; redirects to My Requests</li>
+          </ul>
+          <p style="font-size:0.85em; font-weight:600; margin-top:0.8em;">2. View My Requests</p>
+          <ul>
+            <li>All submitted requests, newest first</li>
+            <li>Shows mobility type, locations, date/time, cost, status</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Driver Flow -->
+      <section>
+        <h2>Driver Flow</h2>
+        <div style="text-align:left;">
+          <p style="font-size:0.85em; font-weight:600;">1. Browse Available Trips</p>
+          <ul>
+            <li>All <span class="badge badge-pending">Pending</span> trip requests</li>
+            <li>"Accept" button on each card</li>
+          </ul>
+          <p style="font-size:0.85em; font-weight:600; margin-top:0.8em;">2. Accept a Trip</p>
+          <ul>
+            <li>Tap Accept &rarr; status becomes <span class="badge badge-accepted">Accepted</span></li>
+            <li>No confirmation dialog (PoC)</li>
+          </ul>
+          <p style="font-size:0.85em; font-weight:600; margin-top:0.8em;">3. My Accepted Trips</p>
+          <ul>
+            <li>"Mark Complete" button &rarr; status becomes <span class="badge badge-completed">Completed</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Trip States -->
+      <section>
+        <h2>Trip States</h2>
+        <p style="font-size:1.2em; margin:1.5em 0;">
+          <span class="badge badge-pending">Pending</span>
+          <span class="flow-arrow">&nbsp;&rarr;&nbsp;</span>
+          <span class="badge badge-accepted">Accepted</span>
+          <span class="flow-arrow">&nbsp;&rarr;&nbsp;</span>
+          <span class="badge badge-completed">Completed</span>
+        </p>
+        <table>
+          <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-pending">Pending</span></td><td>Awaiting a driver</td></tr>
+            <tr><td><span class="badge badge-accepted">Accepted</span></td><td>Driver has accepted</td></tr>
+            <tr><td><span class="badge badge-completed">Completed</span></td><td>Trip fulfilled</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Cost Calculation -->
+      <section>
+        <h2>Cost Calculation</h2>
+        <p style="font-size:0.8em; color:var(--mc-gray);">Mocked &mdash; no real mapping API</p>
+        <pre><code>mockedDistance = hash(pickup + dropoff) % 18 + 2   // 2-20 km
+estimatedCost = 3.50 + (mockedDistance * 0.50)      // $4.50 - $13.50</code></pre>
+        <div class="highlight-box">
+          Deterministic: same pickup/dropoff pair always produces the same estimate.
+        </div>
+      </section>
+
+      <!-- Data Model -->
+      <section>
+        <h2>Data Model</h2>
+        <pre><code>{
+  "id":              "UUID",
+  "mobilityType":    "ambulant | walking-assisted | wheelchair",
+  "pickupLocation":  "string",
+  "dropoffLocation": "string",
+  "date":            "YYYY-MM-DD",
+  "time":            "HH:mm",
+  "estimatedCost":   "number",
+  "distanceKm":      "number",
+  "status":          "pending | accepted | completed",
+  "driverId":        "string | null",
+  "createdAt":       "ISO 8601"
+}</code></pre>
+        <p style="font-size:0.7em; color:var(--mc-gray);">
+          Stored in React context. No persistence across refreshes.
+        </p>
+      </section>
+
+      <!-- UI/UX Notes -->
+      <section>
+        <h2>UI/UX Notes</h2>
+        <div style="text-align:left;">
+          <ul>
+            <li><strong>Mobile-first</strong> &mdash; designed for 375px, scales up</li>
+            <li><strong>Large tap targets</strong> &mdash; clean typography, minimal chrome</li>
+            <li><strong>Mobility indicators</strong> &mdash; distinct colors/icons per type</li>
+            <li><strong>Status badges</strong> &mdash;
+              <span class="badge badge-pending">Pending</span>
+              <span class="badge badge-accepted">Accepted</span>
+              <span class="badge badge-completed">Completed</span>
+            </li>
+            <li><strong>No modals</strong> &mdash; full-page views for all flows</li>
+            <li><strong>Accessible</strong> &mdash; semantic HTML, ARIA labels, contrast</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Out of Scope -->
+      <section>
+        <h2>Out of Scope</h2>
+        <div style="text-align:left;">
+          <ul>
+            <li class="out-of-scope">Authentication / user accounts</li>
+            <li class="out-of-scope">Real payment processing</li>
+            <li class="out-of-scope">Real-time GPS tracking</li>
+            <li class="out-of-scope">In-app chat or messaging</li>
+            <li class="out-of-scope">Push notifications</li>
+            <li class="out-of-scope">Admin panel</li>
+            <li class="out-of-scope">Persistent backend / database</li>
+            <li class="out-of-scope">Real distance calculation (Google Maps etc.)</li>
+            <li class="out-of-scope">Driver ratings, cancellation, i18n</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- End -->
+      <section>
+        <h1>Moving Communities</h1>
+        <p style="font-size:0.9em;">Proof of Concept</p>
+        <p style="font-size:0.7em; color:var(--mc-gray); margin-top:2em;">
+          React 15 &bull; Mocked Backend &bull; Mobile-First
+        </p>
+      </section>
+
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      transition: 'slide',
+      center: true,
+      width: 960,
+      height: 700
+    });
+  </script>
+</body>
+</html>
